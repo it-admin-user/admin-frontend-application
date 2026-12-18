@@ -1,0 +1,213 @@
+"use server";
+
+import { cookies } from "next/headers";
+import { CookieStorageKeys } from "@/app/enum";
+import type {
+  ClientListItem,
+  CreateClientPayload,
+  LoginPayload,
+  LoginResponse,
+} from "@/app/interface";
+import { getAccessToken } from "./server";
+
+const ACCESS_TOKEN_MAX_AGE = 60 * 60 * 24;
+const REFRESH_TOKEN_MAX_AGE = 60 * 60 * 24 * 7;
+
+export const login = async (data: LoginPayload) => {
+  try {
+    const res = await fetch(`${process.env.API_URL}/api/auth/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    const result: LoginResponse = await res.json();
+
+    if (!res.ok || !result.data) {
+      return {
+        success: false,
+        message: result.message || "Invalid user ID or password",
+      };
+    }
+
+    const cookieStore = await cookies();
+    const cookieOptions = {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax" as const,
+      path: "/",
+    };
+    cookieStore.set(CookieStorageKeys.ACCESS_TOKEN, result.data.accessToken, {
+      ...cookieOptions,
+      maxAge: ACCESS_TOKEN_MAX_AGE,
+    });
+    cookieStore.set(CookieStorageKeys.REFRESH_TOKEN, result.data.refreshToken, {
+      ...cookieOptions,
+      maxAge: REFRESH_TOKEN_MAX_AGE,
+    });
+
+    cookieStore.set("roleType", String(result.data.roleType), {
+      ...cookieOptions,
+      maxAge: ACCESS_TOKEN_MAX_AGE,
+    });
+
+    cookieStore.set("userId", result.data.userId ?? data.userId, {
+      ...cookieOptions,
+      maxAge: ACCESS_TOKEN_MAX_AGE,
+    });
+
+    return {
+      success: true,
+      message: result.message || "Login successful",
+    };
+  } catch (error) {
+    console.error("Login Error:", error);
+
+    return {
+      success: false,
+      message: "Something went wrong",
+    };
+  }
+};
+
+export const createClient = async (data: CreateClientPayload) => {
+  try {
+    const res = await fetch(`${process.env.CLIENT_API_URL}/api/clients`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${await getAccessToken()}`,
+      },
+      body: JSON.stringify(data),
+    });
+
+    const result = await res.json();
+
+    if (!res.ok) {
+      return {
+        success: false,
+        message: result.message || "Failed to create client",
+      };
+    }
+
+    return {
+      success: true,
+      message: result.message || "Client created successfully",
+      data: result.data,
+    };
+  } catch (error) {
+    console.error("Create Client Error:", error);
+
+    return {
+      success: false,
+      message: "Something went wrong",
+    };
+  }
+};
+
+export const updateClientStatus = async (id: number, userStatus: boolean) => {
+  try {
+    const res = await fetch(
+      `${process.env.CLIENT_API_URL}/api/clients/${id}/status`,
+      {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${await getAccessToken()}`,
+        },
+        body: JSON.stringify({ userStatus }),
+      },
+    );
+
+    const result = await res.json();
+
+    if (!res.ok || result.code !== 1) {
+      return {
+        success: false,
+        message: result.message || "Failed to update user status",
+      };
+    }
+
+    return {
+      success: true,
+      message: result.message || "User status updated",
+    };
+  } catch (error) {
+    console.error("Update Client Status Error:", error);
+
+    return {
+      success: false,
+      message: "Something went wrong",
+    };
+  }
+};
+
+export const updateSportsPermissions = async (
+  id: number,
+  sportIds: number[],
+) => {
+  try {
+    const res = await fetch(
+      `${process.env.CLIENT_API_URL}/api/users/${id}/application-permissions`,
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${await getAccessToken()}`,
+        },
+        body: JSON.stringify({ permissions: sportIds }),
+      },
+    );
+
+    const result = await res.json();
+
+    if (!res.ok || result.code !== 1) {
+      return {
+        success: false,
+        message: result.message || "Failed to update sports permissions",
+      };
+    }
+
+    return {
+      success: true,
+      message: result.message || "Sports permissions updated successfully",
+    };
+  } catch (error) {
+    console.error("Update Sports Permissions Error:", error);
+
+    return {
+      success: false,
+      message: "Something went wrong",
+    };
+  }
+};
+
+export const getClientUserDetails = async (
+  id: number,
+): Promise<ClientListItem | null> => {
+  try {
+    const url = `${process.env.CLIENT_API_URL}/api/clients/${id}`;
+    console.log("Fetching client user details from URL:", url);
+    const res = await fetch(url, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${await getAccessToken()}`,
+      },
+    });
+    console.log("res=>", res);
+    if (!res.ok) {
+      console.error("Failed to fetch client user details");
+      return null;
+    }
+
+    const result = await res.json();
+
+    return result.data as ClientListItem;
+  } catch (error) {
+    console.error("Get Client User Details Error:", error);
+    return null;
+  }
+};
