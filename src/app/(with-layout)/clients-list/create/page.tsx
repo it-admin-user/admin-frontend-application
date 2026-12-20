@@ -1,8 +1,8 @@
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { Suspense } from "react";
-import { CreateClientForm } from "@/app/components/CreateClientForm";
 import { getCreatableRoles } from "@/app/enum";
+import { CreateClientForm } from "@/components/CreateClientForm";
 
 const CreateClientFormWithRoles = async () => {
   const roleType = Number((await cookies()).get("roleType")?.value);

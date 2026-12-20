@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { getClientList } from "@/app/api/server";
-import { UserLockToggle } from "@/app/components/UserLockToggle";
+import { getClientList } from "@/api/server";
+import { UserLockToggle } from "@/components/UserLockToggle";
 
 const ClientsTable = async () => {
   const { success, message, data } = await getClientList();

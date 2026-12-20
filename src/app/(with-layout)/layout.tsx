@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Header from "../components/common/Header";
+import Header from "../../components/common/Header";
 
 export default function WithLayout({
   children,

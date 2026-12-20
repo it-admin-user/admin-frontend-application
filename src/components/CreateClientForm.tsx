@@ -1,7 +1,7 @@
 "use client";
 
 import { type FormEvent, useState, useTransition } from "react";
-import { createClient } from "@/app/api/actions";
+import { createClient } from "@/api/actions";
 import type { RoleOption } from "@/app/interface";
 
 const inputClass =

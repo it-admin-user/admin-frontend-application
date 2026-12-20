@@ -34,6 +34,21 @@ export interface ClientListItem {
   createdAt: string;
 }
 
+export interface ClientDetails {
+  id: number;
+  userName: string;
+  accountType: string;
+  roleType: number;
+  balance: number | string;
+  userStatus: boolean;
+  createdAt: string | null;
+
+  clientName?: string;
+  betLock?: boolean | null;
+
+  hierarchyPath?: { id: number; user_id: string }[];
+}
+
 export interface RoleOption {
   value: number;
   label: string;

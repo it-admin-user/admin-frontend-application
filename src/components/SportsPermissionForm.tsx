@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { updateSportsPermissions } from "@/app/api/actions";
+import { updateSportsPermissions } from "@/api/actions";
 import { PERMISSION_GROUPS } from "@/app/enum";
 
 interface Props {

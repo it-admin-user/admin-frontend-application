@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { updateClientStatus } from "@/app/api/actions";
+import { updateClientStatus } from "@/api/actions";
 
 interface Props {
   id: number;

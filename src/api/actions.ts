@@ -3,11 +3,12 @@
 import { cookies } from "next/headers";
 import { CookieStorageKeys } from "@/app/enum";
 import type {
-  ClientListItem,
+  ClientDetails,
   CreateClientPayload,
   LoginPayload,
   LoginResponse,
 } from "@/app/interface";
+import { getFetcher } from "@/utils/fetcher/fetcher";
 import { getAccessToken } from "./server";
 
 const ACCESS_TOKEN_MAX_AGE = 60 * 60 * 24;
@@ -15,7 +16,7 @@ const REFRESH_TOKEN_MAX_AGE = 60 * 60 * 24 * 7;
 
 export const login = async (data: LoginPayload) => {
   try {
-    const res = await fetch(`${process.env.API_URL}/api/auth/login`, {
+    const res = await fetch(`${process.env.API_URL}/auth/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -185,29 +186,31 @@ export const updateSportsPermissions = async (
 };
 
 export const getClientUserDetails = async (
-  id: number,
-): Promise<ClientListItem | null> => {
+  id: number | string,
+  isFullDetails?: boolean,
+) => {
   try {
-    const url = `${process.env.CLIENT_API_URL}/api/clients/${id}`;
-    console.log("Fetching client user details from URL:", url);
-    const res = await fetch(url, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${await getAccessToken()}`,
-      },
+    const { data, message, code } = await getFetcher<ClientDetails>({
+      path: `/clients/${id}`,
+      query: { details: isFullDetails ? "full" : undefined },
+      needAccessToken: true,
     });
-    console.log("res=>", res);
-    if (!res.ok) {
-      console.error("Failed to fetch client user details");
-      return null;
+
+    if (!code || !data) {
+      return {
+        success: false,
+        message: message || "Failed to fetch client details",
+        data: null,
+      };
     }
 
-    const result = await res.json();
-
-    return result.data as ClientListItem;
+    return {
+      success: true,
+      message: message || "",
+      data: data as ClientDetails,
+    };
   } catch (error) {
     console.error("Get Client User Details Error:", error);
-    return null;
+    return { success: false, message: "Something went wrong", data: null };
   }
 };

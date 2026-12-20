@@ -1,8 +1,9 @@
 import "server-only";
 
 import { cookies } from "next/headers";
-import { CookieStorageKeys } from "../enum";
-import type { ClientListItem } from "../interface";
+import { getFetcher } from "@/utils/fetcher/fetcher";
+import { CookieStorageKeys } from "../app/enum";
+import type { ClientListItem } from "../app/interface";
 
 export const getAccessToken = async () =>
   (await cookies()).get(CookieStorageKeys.ACCESS_TOKEN)?.value;
@@ -13,27 +14,21 @@ export const getClientList = async (): Promise<{
   data: ClientListItem[];
 }> => {
   try {
-    const res = await fetch(
-      `${process.env.CLIENT_API_URL}/api/clients/client-list`,
-      {
-        headers: { Authorization: `Bearer ${await getAccessToken()}` },
-      },
-    );
-
-    const result = await res.json();
-
-    if (!res.ok || result.code !== 1) {
+    const { data, message, code } = await getFetcher<ClientListItem[]>({
+      path: "/clients/client-list",
+      needAccessToken: true,
+    });
+    if (code !== 1) {
       return {
         success: false,
-        message: result.message || "Failed to load clients",
+        message: message || "Failed to load clients",
         data: [],
       };
     }
-
     return {
       success: true,
-      message: result.message || "Clients fetched successfully",
-      data: result.data ?? [],
+      message: message || "Clients fetched successfully",
+      data: data ?? [],
     };
   } catch (error) {
     console.error("Get Client List Error:", error);
