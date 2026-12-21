@@ -17,9 +17,6 @@ export const UserLockToggle = ({ id, username, userStatus }: Props) => {
   const isLocked = !userStatus;
 
   function handleClick() {
-    const action = isLocked ? "Unlock" : "Lock";
-    if (!window.confirm(`${action} user "${username}"?`)) return;
-
     setError(undefined);
     startTransition(async () => {
       const result = await updateClientStatus(id, isLocked);

@@ -1,6 +1,5 @@
 import { cookies } from "next/headers";
 import { getRoleLabel } from "@/app/enum";
-import UserMenu from "./UserMenu";
 
 export const UserInfo = async () => {
   const cookieStore = await cookies();
@@ -10,13 +9,16 @@ export const UserInfo = async () => {
   if (!userId && !roleLabel) return null;
 
   return (
-    <div className="flex items-center gap-6 ">
-      {userId && <UserMenu userId={userId} />}
+    <div className="flex flex-col items-end gap-0.5 text-xs">
+      {userId && (
+        <p>
+          <span className="text-zinc-500 dark:text-zinc-400">User Name: </span>
+          <span className="font-medium">{userId}</span>
+        </p>
+      )}
       {roleLabel && (
         <p>
-          <span className="text-zinc-300 text-xs dark:text-zinc-400">
-            Role:{" "}
-          </span>
+          <span className="text-zinc-500 dark:text-zinc-400">Role: </span>
           <span className="font-medium">{roleLabel}</span>
         </p>
       )}

@@ -10,7 +10,7 @@ const NavLink = ({ href, label }: BackLinkProps) => (
     href={href}
     className="text-sm text-zinc-500 hover:underline dark:text-zinc-400"
   >
-    ← {label}
+    {label}
   </Link>
 );
 

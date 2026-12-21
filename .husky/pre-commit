@@ -1,2 +1,2 @@
-npx biome check --staged --no-errors-on-unmatched
-npm run knip
+biome check --staged --no-errors-on-unmatched
+knip
