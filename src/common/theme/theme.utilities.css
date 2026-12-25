@@ -1,0 +1,243 @@
+@utility font_reg_1 {
+  /* REGULAR */
+  @apply text-[3.8125rem] font-normal; /* 61px */
+}
+
+@utility font_reg_2 {
+  @apply text-[3.062rem] font-normal; /* 49px */
+}
+
+@utility font_reg_3 {
+  @apply text-[2.438rem] font-normal; /* 39px */
+}
+
+@utility font_reg_4 {
+  @apply text-[1.938rem] font-normal; /* 31px */
+}
+
+@utility font_reg_5 {
+  @apply text-[1.5625rem] font-normal; /* 25px */
+}
+
+@utility font_reg_6 {
+  @apply text-[1.25rem] font-normal; /* 20px */
+}
+
+@utility font_reg_7 {
+  @apply text-[1rem] font-normal; /* 16px */
+}
+
+@utility font_reg_8 {
+  @apply text-[0.875rem] font-normal; /* 14px */
+}
+
+@utility font_reg_9 {
+  @apply text-[0.8125rem] font-normal; /* 13px */
+}
+
+@utility font_reg_10 {
+  @apply text-[0.625rem] font-normal; /* 10px */
+}
+
+@utility font_reg_11 {
+  @apply text-[0.75rem] font-normal; /* 12px */
+}
+
+@utility font_med_1 {
+  /* MEDIUM */
+  @apply text-[3.8125rem] font-medium; /* 61px */
+}
+
+@utility font_med_2 {
+  @apply text-[3.062rem] font-medium; /* 49px */
+}
+
+@utility font_med_3 {
+  @apply text-[2.438rem] font-medium; /* 39px */
+}
+
+@utility font_med_4 {
+  @apply text-[1.938rem] font-medium; /* 31px */
+}
+
+@utility font_med_5 {
+  @apply text-[1.5rem] font-medium; /* 24px */
+}
+
+@utility font_med_6 {
+  @apply text-[1.25rem] font-medium; /* 20px */
+}
+
+@utility font_med_7 {
+  @apply text-[1rem] font-medium; /* 16px */
+}
+
+@utility font_med_8 {
+  @apply text-[0.875rem] font-medium; /* 14px */
+}
+
+@utility font_med_9 {
+  @apply text-[0.8125rem] font-medium; /* 13px */
+}
+
+@utility font_med_10 {
+  @apply text-[0.625rem] font-medium; /* 10px */
+}
+
+@utility font_med_11 {
+  @apply text-[0.75rem] font-medium; /* 12px */
+}
+
+@utility font_semi_1 {
+  /* SEMI-BOLD */
+  @apply text-[3.8125rem] font-semibold; /* 61px */
+}
+
+@utility font_semi_2 {
+  @apply text-[3.062rem] font-semibold; /* 49px */
+}
+
+@utility font_semi_3 {
+  @apply text-[2.438rem] font-semibold; /* 39px */
+}
+
+@utility font_semi_4 {
+  @apply text-[2.25rem] font-semibold; /* 36px */
+}
+
+@utility font_semi_5 {
+  @apply text-[2rem] font-semibold; /* 32px */
+}
+
+@utility font_semi_6 {
+  @apply text-[1.5rem] font-semibold; /* 24px */
+}
+
+@utility font_semi_7 {
+  @apply text-[1.25rem] font-semibold; /* 20px */
+}
+
+@utility font_semi_8 {
+  @apply text-[1.125rem] font-semibold; /* 18px */
+}
+
+@utility font_semi_9 {
+  @apply text-[1rem] font-semibold; /* 16px */
+}
+
+@utility font_semi_10 {
+  @apply text-[0.875rem] font-semibold; /* 14px */
+}
+
+@utility font_semi_11 {
+  @apply text-[0.8125rem] font-semibold; /* 13px */
+}
+
+@utility font_semi_12 {
+  @apply text-[0.625rem] font-semibold; /* 10px */
+}
+
+@utility font_semi_13 {
+  @apply text-[0.5rem] font-semibold; /* 8px */
+}
+
+@utility font_semi_14 {
+  @apply text-[3rem] font-semibold; /* 8px */
+}
+
+@utility font_semi_15 {
+  @apply text-[0.75rem] font-semibold; /* 12px */
+}
+
+@utility font_semi_16 {
+  @apply text-[1.375rem] font-semibold; /* 22px */
+}
+
+@utility font_semi_17 {
+  @apply text-[0.375rem] font-semibold; /* 6px */
+}
+
+@utility font_semi_18 {
+  @apply text-[0.517rem] font-semibold; /* 8.28px */
+}
+
+@utility font_bold_1 {
+  /* BOLD */
+  @apply text-[3.8125rem] font-bold; /* 61px */
+}
+
+@utility font_bold_2 {
+  @apply text-[3rem] font-bold; /* 48px */
+}
+
+@utility font_bold_3 {
+  @apply text-[2.5rem] font-bold; /* 40px */
+}
+
+@utility font_bold_4 {
+  @apply text-[2rem] font-bold; /* 31px */
+}
+
+@utility font_bold_5 {
+  @apply text-[1.75rem] font-bold; /* 28px */
+}
+
+@utility font_bold_6 {
+  @apply text-[1.5rem] font-bold; /* 24px */
+}
+
+@utility font_bold_7 {
+  @apply text-[1.25rem] font-bold; /* 20px */
+}
+
+@utility font_bold_8 {
+  @apply text-[1rem] font-bold; /* 16px */
+}
+
+@utility font_bold_9 {
+  @apply text-[0.875rem] font-bold; /* 14px */
+}
+
+@utility font_bold_10 {
+  @apply text-[0.75rem] font-bold; /* 12px */
+}
+
+@utility font_bold_11 {
+  @apply text-[0.625rem] font-bold; /* 10px */
+}
+
+@utility font_bold_12 {
+  @apply text-[0.5rem] font-bold; /* 8px */
+}
+
+@utility font_bold_13 {
+  @apply text-[1.125rem] font-bold; /* 18px */
+}
+
+@utility font_bold_14 {
+  @apply text-[2.25rem] font-bold; /* 36px */
+}
+
+@utility font_bold_15 {
+  @apply text-[2.4rem] font-bold; /* 38px */
+}
+
+@utility font_bold_16 {
+  @apply text-[1.875rem] font-bold; /* 30px */
+}
+
+@utility font_bold_17 {
+  @apply text-[0.8125rem] font-bold; /* 13px */
+}
+
+@utility font_bold_18 {
+  @apply text-[3.4rem] font-bold; /* 54px */
+}
+
+@utility font_bold_19 {
+  @apply text-[1.375rem] font-bold; /* 22px */
+}
+
+@utility font_bold_20 {
+  @apply text-[1.9375rem] font-bold; /* 31px */
+}

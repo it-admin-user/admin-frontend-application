@@ -1,4 +1,4 @@
-import type { Permission } from "../enum";
+import type { Permission } from "../app/enum";
 
 export interface LoginPayload {
   userId: string;
@@ -22,6 +22,13 @@ export interface CreateClientPayload {
   password: string;
   masterPassword: string;
   deposit?: number;
+  // Required by the API for every account type except Client
+  partnershipPercentage?: number;
+}
+
+export interface ApiFieldError {
+  field?: string;
+  message: string;
 }
 
 export interface ClientListItem {
@@ -29,9 +36,20 @@ export interface ClientListItem {
   username: string;
   accountType: string;
   roleType: number;
+  initialBalance: number | string;
   balance: number | string;
   userStatus: boolean;
   createdAt: string;
+}
+
+export interface ProfitLossSummary {
+  givenBalance: number | string;
+  available: number | string;
+  exposure: number | string;
+  upLine: number | string;
+  downLine: number | string;
+  currentPnl: number | string;
+  myPnl: number | string;
 }
 
 export interface ClientDetails {

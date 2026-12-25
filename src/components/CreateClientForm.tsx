@@ -2,7 +2,8 @@
 
 import { type FormEvent, useState, useTransition } from "react";
 import { createClient } from "@/api/actions";
-import type { RoleOption } from "@/app/interface";
+import { UserRole } from "@/app/enum";
+import type { RoleOption } from "@/interfaces";
 
 const inputClass =
   "w-full rounded border border-zinc-300 bg-transparent px-3 py-2 text-sm outline-none focus:border-zinc-500 dark:border-zinc-700";
@@ -13,7 +14,11 @@ interface Props {
 
 export const CreateClientForm = ({ roles }: Props) => {
   const [message, setMessage] = useState<{ ok: boolean; text: string }>();
+  const [accountType, setAccountType] = useState<string>("");
   const [isPending, startTransition] = useTransition();
+
+  const needPartnership =
+    accountType !== "" && Number(accountType) !== UserRole.CLIENT;
 
   if (roles.length === 0) {
     return (
@@ -37,10 +42,16 @@ export const CreateClientForm = ({ roles }: Props) => {
         password: String(formData.get("password") || ""),
         masterPassword: String(formData.get("masterPassword") || ""),
         deposit: deposit ? Number(deposit) : undefined,
+        partnershipPercentage: needPartnership
+          ? Number(formData.get("partnershipPercentage"))
+          : undefined,
       });
 
       setMessage({ ok: result.success, text: result.message });
-      if (result.success) form.reset();
+      if (result.success) {
+        form.reset();
+        setAccountType("");
+      }
     });
   }
 
@@ -55,7 +66,8 @@ export const CreateClientForm = ({ roles }: Props) => {
         <select
           name="accountType"
           required
-          defaultValue=""
+          value={accountType}
+          onChange={(e) => setAccountType(e.target.value)}
           className={inputClass}
         >
           <option value="" disabled className="bg-background text-foreground">
@@ -110,6 +122,22 @@ export const CreateClientForm = ({ roles }: Props) => {
           className={inputClass}
         />
       </label>
+
+      {needPartnership && (
+        <label className="flex flex-col gap-1 text-sm">
+          Partnership (%)
+          <input
+            type="number"
+            name="partnershipPercentage"
+            required
+            min={1}
+            max={100}
+            step="0.01"
+            placeholder="1 - 100"
+            className={inputClass}
+          />
+        </label>
+      )}
 
       <label className="flex flex-col gap-1 text-sm">
         Your password (master password)

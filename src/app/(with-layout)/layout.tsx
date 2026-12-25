@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
-import Header from "../../components/common/Header";
+import { type ReactNode, Suspense } from "react";
+import { Header } from "@/components/common/Header";
+import { ProfitLossPanel } from "@/components/common/ProfitLossPanel";
 
 export default function WithLayout({
   children,
@@ -9,6 +10,9 @@ export default function WithLayout({
   return (
     <>
       <Header />
+      <Suspense fallback="loading..">
+        <ProfitLossPanel />
+      </Suspense>
       <main className="flex-1 p-6">{children}</main>
     </>
   );

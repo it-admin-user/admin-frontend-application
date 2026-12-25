@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useState } from "react";
 import { getClientUserDetails } from "@/api/actions";
-import type { ClientDetails } from "@/app/interface";
+import type { ClientDetails } from "@/interfaces";
 import { ClientDetailsCard } from "./ClientDetailsCard";
 import { UserDetailsSearch } from "./UserDetailsSearch";
 

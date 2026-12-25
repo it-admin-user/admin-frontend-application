@@ -1,17 +1,8 @@
 import Link from "next/link";
+import type { BackLinkProps } from "@/interfaces/common";
 
-interface BackLinkProps {
-  href: string;
-  label: string;
-}
-
-const NavLink = ({ href, label }: BackLinkProps) => (
-  <Link
-    href={href}
-    className="text-sm text-zinc-500 hover:underline dark:text-zinc-400"
-  >
+export const NavLink = ({ href, label }: BackLinkProps) => (
+  <Link href={href} className="text-sm text-white underline">
     {label}
   </Link>
 );
-
-export default NavLink;

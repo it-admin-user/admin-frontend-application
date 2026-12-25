@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { getClientList, getLockedPermissions } from "@/api/server";
-import NavLink from "@/components/common/NavLink";
+import { NavLink } from "@/components/common/NavLink";
 import { SportsPermissionForm } from "@/components/SportsPermissionForm";
 
 const PermissionContent = async ({

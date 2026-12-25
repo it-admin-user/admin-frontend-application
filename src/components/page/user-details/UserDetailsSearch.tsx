@@ -3,7 +3,7 @@
 import { Input } from "@base-ui/react";
 import { useEffect, useRef, useState } from "react";
 import { getClientUserDetails } from "@/api/actions";
-import type { ClientDetails } from "@/app/interface";
+import type { ClientDetails } from "@/interfaces";
 
 export const UserDetailsSearch = ({
   onSelectClient,

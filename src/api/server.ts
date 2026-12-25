@@ -3,19 +3,23 @@ import "server-only";
 import { cookies } from "next/headers";
 import { getFetcher } from "@/utils/fetcher/fetcher";
 import { CookieStorageKeys } from "../app/enum";
-import type { ClientListItem } from "../app/interface";
+import type { ClientListItem, ProfitLossSummary } from "../interfaces";
 
 export const getAccessToken = async () =>
   (await cookies()).get(CookieStorageKeys.ACCESS_TOKEN)?.value;
 
-export const getClientList = async (): Promise<{
+export const getClientList = async ({
+  slug,
+}: {
+  slug: string;
+}): Promise<{
   success: boolean;
   message: string;
   data: ClientListItem[];
 }> => {
   try {
     const { data, message, code } = await getFetcher<ClientListItem[]>({
-      path: "/clients/client-list",
+      path: `/clients/client-list/${slug}`,
       needAccessToken: true,
     });
     if (code !== 1) {
@@ -50,7 +54,7 @@ export const getLockedPermissions = async (
 }> => {
   try {
     const res = await fetch(
-      `${process.env.CLIENT_API_URL}/api/users/locked-permissions?userId=${userId}`,
+      `${process.env.API_URL}/users/locked-permissions?userId=${userId}`,
       {
         headers: { Authorization: `Bearer ${await getAccessToken()}` },
         cache: "no-store",
@@ -79,6 +83,39 @@ export const getLockedPermissions = async (
       success: false,
       message: "Something went wrong",
       data: [],
+    };
+  }
+};
+
+export const getProfitLossSummery = async (): Promise<{
+  success: boolean;
+  message: string;
+  data: ProfitLossSummary | null;
+}> => {
+  try {
+    const { data, message, code } = await getFetcher<ProfitLossSummary>({
+      path: "/pnl/my-summary",
+      needAccessToken: true,
+    });
+    if (code !== 1) {
+      return {
+        success: false,
+        message: message || "Failed to load clients",
+        data: null,
+      };
+    }
+    return {
+      success: true,
+      message: message || "summary fetched successfully",
+      data,
+    };
+  } catch (error) {
+    console.error("Get summary Error:", error);
+
+    return {
+      success: false,
+      message: "Something went wrong",
+      data: null,
     };
   }
 };

@@ -3,11 +3,12 @@
 import { cookies } from "next/headers";
 import { CookieStorageKeys } from "@/app/enum";
 import type {
+  ApiFieldError,
   ClientDetails,
   CreateClientPayload,
   LoginPayload,
   LoginResponse,
-} from "@/app/interface";
+} from "@/interfaces";
 import { getFetcher } from "@/utils/fetcher/fetcher";
 import { getAccessToken } from "./server";
 
@@ -75,7 +76,7 @@ export const login = async (data: LoginPayload) => {
 
 export const createClient = async (data: CreateClientPayload) => {
   try {
-    const res = await fetch(`${process.env.CLIENT_API_URL}/api/clients`, {
+    const res = await fetch(`${process.env.API_URL}/clients`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -87,9 +88,14 @@ export const createClient = async (data: CreateClientPayload) => {
     const result = await res.json();
 
     if (!res.ok) {
+      const fieldErrors: ApiFieldError[] = result.errors ?? [];
+      const fieldMessage: string = fieldErrors
+        .map(({ message }) => message)
+        .join(", ");
+
       return {
         success: false,
-        message: result.message || "Failed to create client",
+        message: fieldMessage || result.message || "Failed to create client",
       };
     }
 
@@ -110,17 +116,14 @@ export const createClient = async (data: CreateClientPayload) => {
 
 export const updateClientStatus = async (id: number, userStatus: boolean) => {
   try {
-    const res = await fetch(
-      `${process.env.CLIENT_API_URL}/api/clients/${id}/status`,
-      {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${await getAccessToken()}`,
-        },
-        body: JSON.stringify({ userStatus }),
+    const res = await fetch(`${process.env.API_URL}/clients/${id}/status`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${await getAccessToken()}`,
       },
-    );
+      body: JSON.stringify({ userStatus }),
+    });
 
     const result = await res.json();
 
@@ -151,7 +154,7 @@ export const updateSportsPermissions = async (
 ) => {
   try {
     const res = await fetch(
-      `${process.env.CLIENT_API_URL}/api/users/${id}/application-permissions`,
+      `${process.env.API_URL}/users/${id}/application-permissions`,
       {
         method: "PUT",
         headers: {

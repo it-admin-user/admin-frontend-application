@@ -1,6 +1,6 @@
-import type { PermissionGroup, RoleOption } from "@/app/interface";
+import type { PermissionGroup, RoleOption } from "@/interfaces";
 
-enum UserRole {
+export enum UserRole {
   SUPER_ADMIN = 1,
   ADMIN = 2,
   SUPER_MASTER = 3,

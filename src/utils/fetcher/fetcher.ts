@@ -36,7 +36,6 @@ interface ApiSuccessResponse<T> {
   message?: string;
 }
 
-// API fail hone par backend ka response
 interface ApiErrorResponse {
   message?: string;
   error?: unknown;
@@ -44,7 +43,6 @@ interface ApiErrorResponse {
 
 const TIMEOUT_MS: number = 10000;
 
-// Sirf is file ke andar use hota hai. Bahar se get/post/put/patchFetcher use karo.
 const restFetchHandler = async <T = never>(
   parameters: RestFetchParameters,
 ): Promise<RestFetchResult<T>> => {
@@ -71,6 +69,8 @@ const restFetchHandler = async <T = never>(
 
       finalAccessToken = fetchedToken;
     }
+    const urlq = ` ${API_BASE_URL}${path}`;
+    console.log("urlq", urlq);
 
     if (needAccessToken && !finalAccessToken) {
       logger.info(
@@ -118,7 +118,6 @@ const restFetchHandler = async <T = never>(
     };
 
     const res: Response = await fetch(url, options);
-    // Poora URL (base + path + query) log me, jaise: API: 200 GET http://localhost:5002/api/clients/1?details=full
     const baseMessage: string = `API: ${res.status} ${method} ${logColors.default(url.toString())}`;
 
     if (!res.ok) {
@@ -174,7 +173,6 @@ const restFetchHandler = async <T = never>(
   }
 };
 
-// method har helper khud set karta hai, isliye caller se nahi lete
 type FetcherParameters = Omit<RestFetchParameters, "method">;
 
 export const getFetcher = async <T = never>(
@@ -183,7 +181,6 @@ export const getFetcher = async <T = never>(
   return restFetchHandler<T>({ ...parameters, method: "GET" });
 };
 
-// @public => abhi kahin use nahi, lekin fetcher API ka hissa hai (knip ise unused nahi batayega)
 /** @public */
 export const postFetcher = async <T = never>(
   parameters: FetcherParameters,

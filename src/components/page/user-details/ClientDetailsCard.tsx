@@ -1,4 +1,4 @@
-import type { ClientDetails } from "@/app/interface";
+import type { ClientDetails } from "@/interfaces";
 
 export const ClientDetailsCard = ({
   details,
