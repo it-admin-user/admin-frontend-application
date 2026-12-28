@@ -12,7 +12,7 @@ export async function ClientsTable({
 }) {
   const { slug } = await params;
   const { success, message, data } = await getClientList({ slug });
-
+  console.log(data);
   if (!success) {
     return <p className="text-sm text-red-600">{message}</p>;
   }
@@ -30,9 +30,13 @@ export async function ClientsTable({
             <th className="px-3 py-2">Username</th>
             <th className="px-3 py-2">Account type</th>
             <th className="px-3 py-2">Balance</th>
-            <th className="px-3 py-2">Initial Balance</th>
+            <th className="px-3 py-2">Pending Bal.</th>
+            <th className="px-3 py-2">Avelaible Bal.</th>
+            <th className="px-3 py-2">Current P&L</th>
+            <th className="px-3 py-2">Exposure</th>
             <th className="px-3 py-2">User Lock</th>
-            <th className="px-3 py-2">Created</th>
+            <th className="px-3 py-2">B Lock </th>
+            <th className="px-3 py-2">My %</th>
             <th className="px-3 py-2">Action</th>
           </tr>
         </thead>
@@ -54,8 +58,11 @@ export async function ClientsTable({
                 )}
               </td>
               <td className="px-3 py-2">{client.accountType}</td>
-              <td className="px-3 py-2">{client.balance}</td>
               <td className="px-3 py-2">{client.initialBalance}</td>
+              <td className="px-3 py-2">{client.pendingBalance}</td>
+              <td className="px-3 py-2">0.00</td>
+              <td className="px-3 py-2">0.00</td>
+              <td className="px-3 py-2">0.00</td>
               <td className="px-3 py-2">
                 <UserLockToggle
                   id={client.id}
@@ -63,12 +70,14 @@ export async function ClientsTable({
                   userStatus={Boolean(client.userStatus)}
                 />
               </td>
-              <td className="px-3 py-2">
+              <th className="px-3 py-2">B Lock </th>
+              <th className="px-3 py-2">{client?.partnershipPercentage}%</th>
+              {/* <td className="px-3 py-2">
                 {new Date(client.createdAt).toLocaleDateString()}
-              </td>
+              </td> */}
               <td className="px-3 py-2">
                 <Link
-                  href={`/game-bet-lock/${client.id}`}
+                  href={`/game-bet-lock/${client?.username}`}
                   className="text-blue-500 hover:underline"
                 >
                   GC

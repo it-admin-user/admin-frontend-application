@@ -86,6 +86,7 @@ const restFetchHandler = async <T = never>(
     }
 
     const url: URL = new URL(`${API_BASE_URL}${path}`);
+    console.log("API URL", url);
     for (const [key, value] of Object.entries(query)) {
       if (value !== undefined && value !== "") {
         url.searchParams.set(key, String(value));

@@ -37,6 +37,8 @@ export interface ClientListItem {
   accountType: string;
   roleType: number;
   initialBalance: number | string;
+  pendingBalance: number | string;
+  partnershipPercentage: number | string;
   balance: number | string;
   userStatus: boolean;
   createdAt: string;

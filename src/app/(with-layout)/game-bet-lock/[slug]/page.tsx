@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import { getClientList, getLockedPermissions } from "@/api/server";
+import { getClientUserDetails } from "@/api/actions";
+import { getLockedPermissions } from "@/api/server";
 import { NavLink } from "@/components/common/NavLink";
 import { SportsPermissionForm } from "@/components/SportsPermissionForm";
 
@@ -9,21 +10,14 @@ const PermissionContent = async ({
   params: Promise<{ slug: string }>;
 }) => {
   const { slug } = await params;
-  const id = Number(slug);
-  const [{ success, message, data }, locked] = await Promise.all([
-    getClientList({ slug }),
-    getLockedPermissions(id),
-  ]);
+  console.log("slug", slug);
+  const { message, data: client } = await getClientUserDetails(slug);
 
-  if (!success) {
+  if (!client) {
     return <p className="text-sm text-red-600">{message}</p>;
   }
 
-  const client = data.find((c) => c.id === id);
-  if (!client) {
-    return <p className="text-sm text-red-600">Client not found.</p>;
-  }
-
+  const locked = await getLockedPermissions(client.id);
   if (!locked.success) {
     return <p className="text-sm text-red-600">{locked.message}</p>;
   }
@@ -31,7 +25,7 @@ const PermissionContent = async ({
   return (
     <>
       <p className="mb-4 text-sm text-zinc-500">
-        Sports allowed for <strong>{client.username}</strong> (
+        Sports allowed for <strong>{client.userName}</strong> (
         {client.accountType})
       </p>
       <SportsPermissionForm id={client.id} initialSelected={locked.data} />
