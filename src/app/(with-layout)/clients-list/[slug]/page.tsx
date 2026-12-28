@@ -5,7 +5,12 @@ import { UserRole } from "@/app/enum";
 import { NavLink } from "@/components/common/NavLink";
 import { UserLockToggle } from "@/components/UserLockToggle";
 
-export async function ClientsTable({ slug }: { slug: string }) {
+export async function ClientsTable({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
   const { success, message, data } = await getClientList({ slug });
 
   if (!success) {
@@ -77,13 +82,11 @@ export async function ClientsTable({ slug }: { slug: string }) {
   );
 }
 
-export default async function ClientsListPage({
+export default function ClientsListPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await params;
-
   return (
     <div className="p-4">
       <div className="mb-4 flex items-center justify-between">
@@ -96,7 +99,7 @@ export default async function ClientsListPage({
         </Link>
       </div>
       <Suspense fallback={<p className="text-sm text-zinc-500">Loading...</p>}>
-        <ClientsTable slug={slug} />
+        <ClientsTable params={params} />
       </Suspense>
     </div>
   );

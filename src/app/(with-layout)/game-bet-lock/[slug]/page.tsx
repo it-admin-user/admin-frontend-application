@@ -11,7 +11,7 @@ const PermissionContent = async ({
   const { slug } = await params;
   const id = Number(slug);
   const [{ success, message, data }, locked] = await Promise.all([
-    getClientList(),
+    getClientList({ slug }),
     getLockedPermissions(id),
   ]);
 
