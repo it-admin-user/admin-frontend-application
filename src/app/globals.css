@@ -41,6 +41,7 @@
 }
 
 @theme inline {
+  --color-C_003D54: #003d54;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);

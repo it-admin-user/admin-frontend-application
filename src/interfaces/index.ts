@@ -38,6 +38,8 @@ export interface ClientListItem {
   roleType: number;
   initialBalance: number | string;
   pendingBalance: number | string;
+  availableBalance: number | string | null;
+  currentPnl: number | string | null;
   partnershipPercentage: number | string;
   balance: number | string;
   userStatus: boolean;

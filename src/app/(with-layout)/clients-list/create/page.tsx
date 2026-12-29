@@ -11,7 +11,7 @@ const CreateClientFormWithRoles = async () => {
 
 export default function CreateClientPage() {
   return (
-    <div className="w-full px-4 py-4 sm:px-8">
+    <div>
       <Link
         href="/clients-list"
         className="text-sm text-zinc-500 hover:underline dark:text-zinc-400"

@@ -10,10 +10,10 @@ export default function WithLayout({
   return (
     <>
       <Header />
-      <Suspense fallback="loading..">
+      <Suspense fallback={<div className="h-27 bg-C_003D54" />}>
         <ProfitLossPanel />
       </Suspense>
-      <main className="flex-1 p-6">{children}</main>
+      <main className="flex-1 px-4 py-6 sm:px-6">{children}</main>
     </>
   );
 }

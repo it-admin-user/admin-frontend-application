@@ -1,3 +1,4 @@
+import { twMerge } from "cn";
 import { cookies } from "next/headers";
 import { getProfitLossSummery } from "@/api/server";
 import { getRoleLabel } from "@/app/enum";
@@ -23,23 +24,24 @@ export const ProfitLossPanel = async () => {
   const { data } = await getProfitLossSummery();
 
   return (
-    <section className="border-t border-zinc-200 px-6 py-3 bg-[#003d54] dark:border-zinc-800">
-      <dl className="grid grid-flow-col grid-rows-2 auto-cols-fr gap-x-6 gap-y-3 overflow-x-auto whitespace-nowrap">
+    <section className="bg-C_003D54 px-4 py-3 sm:px-6">
+      <dl className="grid grid-flow-col grid-rows-2 auto-cols-[minmax(max-content,1fr)] gap-x-6 gap-y-3 overflow-x-auto whitespace-nowrap">
         <div>
-          <dt className="text-xs text-white">userId</dt>
-          <dd className={`text-sm font-semibold tabular-nums }`}>{userId}</dd>
+          <dt className="text-xs text-white">User ID</dt>
+          <dd className="text-sm font-semibold text-white">{userId}</dd>
         </div>
         <div>
-          <dt className="text-xs text-white">roleLabel</dt>
-          <dd className={`text-sm font-semibold tabular-nums }`}>
-            {roleLabel}
-          </dd>
+          <dt className="text-xs text-white">Role</dt>
+          <dd className="text-sm font-semibold text-white">{roleLabel}</dd>
         </div>
         {FIELDS.map(({ key, label, type }) => (
           <div key={key}>
             <dt className="text-xs text-white">{label}</dt>
             <dd
-              className={`text-sm font-semibold tabular-nums ${getColor(data?.[key] ?? "", type)}`}
+              className={twMerge(
+                "text-sm font-semibold tabular-nums",
+                getColor(data?.[key] ?? "", type),
+              )}
             >
               {data?.[key]}
             </dd>

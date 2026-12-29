@@ -9,19 +9,19 @@ export const UserInfo = async () => {
   if (!userId && !roleLabel) return null;
 
   return (
-    <div className="flex flex-col items-end gap-0.5 text-xs">
+    <dl className="grid grid-cols-[auto_auto] gap-x-2 gap-y-0.5 text-xs">
       {userId && (
-        <p>
-          <span className="text-zinc-500 dark:text-zinc-400">User Name: </span>
-          <span className="font-medium">{userId}</span>
-        </p>
+        <>
+          <dt className="text-zinc-500 dark:text-zinc-400">User Name:</dt>
+          <dd className="break-all font-medium">{userId}</dd>
+        </>
       )}
       {roleLabel && (
-        <p>
-          <span className="text-zinc-500 dark:text-zinc-400">Role: </span>
-          <span className="font-medium">{roleLabel}</span>
-        </p>
+        <>
+          <dt className="text-zinc-500 dark:text-zinc-400">Role:</dt>
+          <dd className="font-medium">{roleLabel}</dd>
+        </>
       )}
-    </div>
+    </dl>
   );
 };

@@ -39,7 +39,7 @@ export default function GameBetLockPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <div className="w-full px-4 py-4 sm:px-8">
+    <div>
       <NavLink href="/clients-list" label="Back to clients list" />
       <h1 className="mt-2 mb-4 text-xl font-semibold">Sports Permission</h1>
       <Suspense fallback={<p className="text-sm text-zinc-500">Loading...</p>}>

@@ -1,7 +1,9 @@
 "use server";
 
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { CookieStorageKeys } from "@/app/enum";
+import { LOGIN_ROUTES } from "@/app/utils/routes";
 import type {
   ApiFieldError,
   ClientDetails,
@@ -72,6 +74,16 @@ export const login = async (data: LoginPayload) => {
       message: "Something went wrong",
     };
   }
+};
+
+export const clearCookies = async (): Promise<void> => {
+  const cookieStore = await cookies();
+  cookieStore.delete(CookieStorageKeys.ACCESS_TOKEN);
+  cookieStore.delete(CookieStorageKeys.REFRESH_TOKEN);
+  cookieStore.delete("roleType");
+  cookieStore.delete("userId");
+
+  redirect(LOGIN_ROUTES.login);
 };
 
 export const createClient = async (data: CreateClientPayload) => {

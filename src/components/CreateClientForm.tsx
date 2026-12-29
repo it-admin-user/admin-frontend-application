@@ -59,7 +59,7 @@ export const CreateClientForm = ({ roles }: Props) => {
     <form
       onSubmit={handleSubmit}
       autoComplete="off"
-      className="grid grid-cols-1 gap-4 sm:grid-cols-2"
+      className="grid max-w-3xl grid-cols-1 gap-4 rounded-lg border p-4 sm:grid-cols-2 sm:p-6"
     >
       <label className="flex flex-col gap-1 text-sm">
         Account type

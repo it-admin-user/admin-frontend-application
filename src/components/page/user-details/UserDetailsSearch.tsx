@@ -60,7 +60,7 @@ export const UserDetailsSearch = ({
             onKeyDown={(e) => e.key === "Enter" && handleSearch()}
             onFocus={() => results.length > 0 && setShowDropdown(true)}
             placeholder="Enter client ID"
-            className="flex-1 rounded-md border-2 border-white px-2 py-1"
+            className="flex-1 rounded-md border border-input px-2 py-1"
             type="text"
           />
           <button

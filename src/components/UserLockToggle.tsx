@@ -29,7 +29,7 @@ export const UserLockToggle = ({ id, username, userStatus }: Props) => {
   }
 
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col items-center gap-1">
       <input
         type="checkbox"
         checked={isLocked}
