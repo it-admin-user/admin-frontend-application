@@ -28,6 +28,7 @@ export const Header = () => {
       </Link>
       <nav className="order-last flex w-full items-center justify-end gap-6 sm:order-none sm:ml-auto sm:w-auto">
         <NavLink label="User Details" href="/user-details" />
+        <NavLink label="Sport Analysis" href="/sport-analysis" />
         <Suspense fallback={<Shimmer />}>
           <DynamicNavlink />
         </Suspense>

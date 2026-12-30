@@ -4,6 +4,7 @@ import { getClientList } from "@/api/server";
 import { UserRole } from "@/app/enum";
 import { NavLink } from "@/components/common/NavLink";
 import { UserLockToggle } from "@/components/UserLockToggle";
+import { getClientTotals } from "@/utils/client";
 
 export async function ClientsTable({
   params,
@@ -20,6 +21,9 @@ export async function ClientsTable({
   if (data.length === 0) {
     return <p className="text-sm text-zinc-500">No clients yet.</p>;
   }
+
+  const { initialBalance, pendingBalance, availableBalance, currentPnl } =
+    getClientTotals({ clients: data });
 
   return (
     <div className="overflow-x-auto rounded-lg border">
@@ -38,6 +42,15 @@ export async function ClientsTable({
             <th className="text-center">B Lock </th>
             <th className="text-right">My %</th>
             <th className="text-center">Action</th>
+          </tr>
+          {/* Totals sit right under the headings, before the clients */}
+          <tr className="border-t font-semibold text-foreground [&_td]:px-3 [&_td]:py-2.5">
+            <td colSpan={3}>Total</td>
+            <td className="text-right tabular-nums">{initialBalance}</td>
+            <td className="text-right tabular-nums">{pendingBalance}</td>
+            <td className="text-right tabular-nums">{availableBalance}</td>
+            <td className="text-right tabular-nums">{currentPnl}</td>
+            <td colSpan={5} />
           </tr>
         </thead>
         <tbody className="[&_td]:px-3 [&_td]:py-2">
